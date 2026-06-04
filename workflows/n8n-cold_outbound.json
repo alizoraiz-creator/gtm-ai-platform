@@ -1,0 +1,48 @@
+{
+  "name": "GTM - Cold Outbound",
+  "nodes": [
+    {
+      "parameters": { "rule": { "interval": [{ "field": "hours", "hoursInterval": 24 }] } },
+      "id": "schedule",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.GTM_API_URL}}/api/pipeline/run/cold_outbound",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ accounts: $json.accounts }) }}"
+      },
+      "id": "run-pipeline",
+      "name": "Score Outbound List",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "outreachLists.Hot",
+        "options": {}
+      },
+      "id": "split-hot",
+      "name": "Split Hot Accounts",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [720, 300]
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [[{ "node": "Score Outbound List", "type": "main", "index": 0 }]]
+    },
+    "Score Outbound List": {
+      "main": [[{ "node": "Split Hot Accounts", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateId": "cold_outbound" }
+}

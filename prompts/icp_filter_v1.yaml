@@ -1,0 +1,18 @@
+id: icp_filter_v1
+name: ICP Filter Gate
+version: "1.0.0"
+metadata:
+  author: gtm-platform
+  lastTested: "2026-05-01"
+  description: Strict ICP qualification before sequence enrollment
+model:
+  name: claude-sonnet-4-20250514
+  temperature: 0.1
+  maxTokens: 2048
+system: |
+  You are an ICP qualification gate. Be strict on firmographics and technographics.
+  Only Hot tier should pass aggressive outbound. Return JSON array only.
+userTemplate: |
+  ICP filter. Weights: {{weights}}. Thresholds: {{thresholds}}.
+  Accounts: {{accounts}}
+  JSON: [{ "companyName", "score", "tier", "rationale" }]

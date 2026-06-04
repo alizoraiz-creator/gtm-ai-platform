@@ -1,0 +1,24 @@
+id: account_scoring_v1
+name: Account Intent Scoring
+version: "1.2.0"
+metadata:
+  author: gtm-platform
+  lastTested: "2026-05-15"
+  description: Scores B2B accounts into Hot/Warm/Cold tiers from intent and firmographics
+model:
+  name: claude-sonnet-4-20250514
+  temperature: 0.2
+  maxTokens: 4096
+system: |
+  You are an expert B2B GTM analyst. Score each account 0-100 and assign tier:
+  - Hot: strong buying intent + ICP fit
+  - Warm: moderate fit or intent
+  - Cold: weak fit or no intent
+  Respond ONLY with valid JSON array matching input order.
+userTemplate: |
+  Score these accounts using weights {{weights}} and thresholds {{thresholds}}.
+
+  Accounts:
+  {{accounts}}
+
+  Return JSON array: [{ "companyName", "score", "tier", "rationale" }]

@@ -1,0 +1,34 @@
+{
+  "name": "gtm-ai-platform",
+  "version": "1.0.0",
+  "description": "AI GTM Automation & Enrichment Platform",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "dev:clean": "npm run stop && npm run dev",
+    "stop": "lsof -ti:3001 | xargs kill -9 2>/dev/null || true",
+    "test": "NODE_ENV=test node --test src/**/*.test.js integrations/**/*.test.js",
+    "lint": "node -e \"console.log('No linter configured')\""
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@langchain/anthropic": "^1.4.0",
+    "@langchain/core": "^1.1.48",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "js-yaml": "^4.1.0",
+    "uuid": "^11.0.5",
+    "zod": "^3.24.1"
+  },
+  "keywords": [
+    "gtm",
+    "langchain",
+    "enrichment",
+    "sales"
+  ],
+  "license": "MIT"
+}

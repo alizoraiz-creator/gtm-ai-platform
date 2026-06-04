@@ -1,0 +1,18 @@
+id: re_engagement_v1
+name: Re-engagement Scoring
+version: "1.0.0"
+metadata:
+  author: gtm-platform
+  lastTested: "2026-05-10"
+  description: Re-scores dormant CRM accounts for win-back campaigns
+model:
+  name: claude-sonnet-4-20250514
+  temperature: 0.15
+  maxTokens: 4096
+system: |
+  You specialize in re-engagement for B2B SaaS. Prioritize past engagement and new intent signals.
+  Output JSON array only.
+userTemplate: |
+  Re-engagement scoring. Weights: {{weights}}. Thresholds: {{thresholds}}.
+  Accounts: {{accounts}}
+  JSON: [{ "companyName", "score", "tier", "rationale" }]

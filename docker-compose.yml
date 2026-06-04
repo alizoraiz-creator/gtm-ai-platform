@@ -1,0 +1,30 @@
+services:
+  api:
+    build: .
+    ports:
+      - "3001:8080"
+    env_file:
+      - .env
+    environment:
+      PORT: 8080
+      PROMPTS_DIR: /app/prompts
+      WORKFLOWS_DIR: /app/workflows
+      RESULTS_STORE_PATH: /app/data/results.json
+      MOCK_ENRICHMENT: "false"
+    volumes:
+      - ./prompts:/app/prompts
+      - ./data:/app/data
+    restart: unless-stopped
+
+  n8n:
+    image: n8nio/n8n:latest
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - GTM_API_URL=http://api:8080
+    depends_on:
+      - api
+    profiles:
+      - n8n

@@ -1,0 +1,55 @@
+{
+  "name": "GTM - ICP Filtering",
+  "nodes": [
+    {
+      "parameters": { "httpMethod": "POST", "path": "icp-filter" },
+      "id": "webhook",
+      "name": "Upload Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.GTM_API_URL}}/api/pipeline/run/icp_filtering",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ accounts: $json.body.accounts }) }}"
+      },
+      "id": "pipeline",
+      "name": "ICP Filter Pipeline",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.tier }}",
+              "rightValue": "Cold",
+              "operator": { "type": "string", "operation": "notEquals" }
+            }
+          ]
+        }
+      },
+      "id": "filter-pass",
+      "name": "Pass ICP Gate",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [720, 300]
+    }
+  ],
+  "connections": {
+    "Upload Webhook": {
+      "main": [[{ "node": "ICP Filter Pipeline", "type": "main", "index": 0 }]]
+    },
+    "ICP Filter Pipeline": {
+      "main": [[{ "node": "Pass ICP Gate", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateId": "icp_filtering" }
+}
